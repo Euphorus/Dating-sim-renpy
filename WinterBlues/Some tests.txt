@@ -166,7 +166,7 @@ Harry: 1. "Oh wow, do you guys have any openings for lab tests or anything like 
 (In the second option, Harry starts to get easy on you and you too, like maybe it wasn't that good to be that rude to each other, you both start to realize that)
 
 Bethany: 1. "ask further about his tennis."
-2. "..."
+******2. "..."
 
 1. "Tell me more about your tennis journey, how did this happened. What urged you to get into Tennis?"
 2. You both kept quiet and further proceed to eat your dinner.
@@ -257,7 +257,7 @@ GOOD ENDING - SANTA WON, YOU GUYS GOT HAPPY LATER DOWN THE LINE!!!
 ==============================================================================================
 
 
-(from the restaurant scene where you kept quiet.)
+******(from the restaurant scene where you kept quiet.)
 2. "You guys kept quiet for a very long time and looking at each other's plate, you guys said your goodbyes, nothing happened. It was just neutral. Maybe you should've let of your ego and break the ice, maybe he could've done the same, but it just went nowhere. 
 
 NEUTRAL ENDING - SANTA LOST, BUT NOTHING HAPPENED. SO WOMP WOMP!!!!!!!!!
