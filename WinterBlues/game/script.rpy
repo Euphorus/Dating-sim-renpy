@@ -12,6 +12,9 @@ define h = Character('Harry', color='#46a3fb')
 define s = Character('Santa', color='#6ae307')
 define m = Character("Manager S", color="#6ae307")
 
+#declaring a variable
+default dmg_effect = 0
+
 ## adding images I will put list of images that must be in the game (I think I have to draw a lot)
 
 
@@ -126,6 +129,7 @@ label start_menu:
 label day_25:
 
     #show open roads (image with motion blur probably)
+    scene black with fade
     "You are on your way to the date."
     "You follow the GPS to the location Santa selected."
     "Even though the city roads were filled with thick snow, you try your best to arrive there on time."
@@ -230,7 +234,7 @@ label day_25:
 
         "No, the CEO herself":
             h "woah, woah, woah, CEO. Why?? What?? How??"
-            #add +1 dmg effect
+            $ dmg_effect += 1
             h "I am talking to a CEO."
             "He starts getting restless."
 
@@ -251,10 +255,12 @@ label day_25:
         "Maybe add something additional as well":
             b "Maybe an additional entry to your journal: Oh I couldn't stand this woman, she is way above my league. I can't try my luck."
             #add like +2 dmg effect
+            $ dmg_effect += 2
 
         "Yeah keep doing that...":
             b "Yeah keep doing that and never focus on your tennis career."
             #add like +1 dmg effect
+            $ dmg_effect += 1
 
 
     "He is speechless right now.."
@@ -270,13 +276,14 @@ label day_25:
     menu:
         h "Do you mind if I get an apple cider?"
 
-        "Yes I do...":
-            #this will only unlock if you have dmg effect == 3
+        "Yes I do..." if dmg_effect >= 3:
             b "What kind of cheapskate are you??"
             "He looks at you confused..."
             b "You are in such a big restaurant and all you order is this apple cider."
             jump bad_ending
 
+        
+            
         "Oh no no...":
             #this is the path to good or neutral ending
             "He notices your confusion and clear the air."
