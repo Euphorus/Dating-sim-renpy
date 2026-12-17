@@ -66,7 +66,7 @@ label start_menu:
             #show trump with pointing fingers at you
             "Hello young lady, You know me very well."
             #make trump do the 6 7 meme gesture
-            "I'm a 67th president of the United States of Marlago"
+            "I'm a 67th president of the United States of Maralago"
             #then go back to the usual pointing at you
             "I have heard about you and your company, very nice, very good"
             "Thank you for your service"
@@ -239,15 +239,14 @@ label day_25:
             
 
         
-        b "Now I don't know if you live under a rock or something, I'm the CEO of a big bio-tech company."
-        b "We are researching on DNA cloning, genetic engineering and a top 5 leading females in STEM and Forbes 50 under 50 is sitting right in front of you."
-        b "Let's just say, goverment is paying me for my job. I don't have to rely on ads or sponsors to fill the pocket."
+    b "Now I don't know if you live under a rock or something, I'm the CEO of a big bio-tech company."
+    b "We are researching on DNA cloning, genetic engineering and a top 5 leading females in STEM and Forbes 50 under 50 is sitting right in front of you."
+    b "Let's just say, goverment is paying me for my job. I don't have to rely on ads or sponsors to fill the pocket."
 
-        h "Woah. Woah. Woah. This hurts, it is going in my latest entry of my journal before sleeping."
+    h "Woah. Woah. Woah. This hurts, it is going in my latest entry of my journal before sleeping."
 
     menu:
-        h "{b}Dear diary, a random lady claiming to be a CEO started acting hostile towards me on our date, all I did was taking her parking spot."
-        b "...."
+        h "{b}Dear diary, a random lady claiming to be a CEO started acting hostile towards me on our date,s all I did was taking her parking spot."
 
         "Maybe add something additional as well":
             b "Maybe an additional entry to your journal: Oh I couldn't stand this woman, she is way above my league. I can't try my luck."
