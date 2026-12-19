@@ -185,7 +185,7 @@ label day_25:
     "This is your chance. Maybe your last chance. It is either make it or break it."
     "{b}'I might on a good spot since I'm looking the part of being on a big date.'{/b} You thought."
 
-    #switch the scene to a random parking spot (image with motion blur probably)
+    # TODO switch the scene to a random parking spot (image with motion blur probably)
     "As you reached to the parking spot, someone else swooshed beside you and took it."
     "Frustrated, you got out of car and darted your eyes on the person responsible for it."
     "It was a guy, tall, silver hair, pale white skin."
@@ -196,7 +196,7 @@ label day_25:
     "But he grew quite arrogant. He became rude to everyone. Something happened 5 years ago to him."
     "You heard about it in the news."
 
-    #show harry sprite 
+    # TODO show harry sprite 
     h "Hey it is your fault to be so slow."
     "He mocked."
     h "The days of the turtle are gone, the rabbits are gonna rule the world."
@@ -415,7 +415,7 @@ label bad_ending:
     #maybe cue some random screams in the background, but low volume, don't wanna send our players in heaven
     "The bloodbath of those 25 patients, those screams, they still echo in your ears."
 
-    #shift the scene to the restaurant
+    # TODO shift the scene to the restaurant
     "You both get off the table."
     "He just throws his chair aside and before leaving..."
     h "I hope you find peace with yourself and atone for your crimes."
@@ -438,12 +438,13 @@ label bad_ending:
     "You tried to open your mouth, to say something."
     "But words just couldn't come out."
     "'I'm really sorry Santa' you said faintly."
-
     #hide the restaurant scene
 
     "Few days later..."
 
+    # TODO add a news placeholder image in the scene
     #now the scene shifts to a random TV news being played
+    show news with fade
     "Welcome to Good Morning 7/11 and on today's headline..."
     "A famous tennis player found dead in an accident."
     "Forensics are claiming that he was intoxicated while driving at high speed."
@@ -456,6 +457,8 @@ label bad_ending:
 
     "You listen closely to the news and it was the same guy you met on the date."
     "You just stood there, again, frozen up. But this time instead of anger, it was shame and hatred to yourself."
+    hide news
+
     "You cleaned up, got ready, went straight to your office."
     "Your assistant brought some paperwork for you, but you ignored them."
     b "Julia, can you prepare a press meeting?"
@@ -546,7 +549,8 @@ label good_ending:
     "........"
     "........."
 
-    b "WITH YOU??!!??!!??" #you both point at each other but this time in a happy way
+    # TODO you both point at each other but this time in a happy way
+    b "WITH YOU??!!??!!??" 
     h "WITH YOU??!!??!!??"
 
     h "What he came to your house?? Bro he just send me a text from an unknown number"
@@ -596,7 +600,9 @@ label good_ending:
 
     "Few months later.."
 
+    # TODO add a news image, same one but in a good way I believe
     #show the news tv image
+    show news with fade
     "Good morning this is 7/11 coming with today's headline:"
     "Harry Reading, a rookie sensation with Championship title in his bag at young age,"
     "finally made his comeback after 5 years."
@@ -605,7 +611,9 @@ label good_ending:
     "She is also actively researching on a certain cloning technology, but that's the only news we got so far.."
 
     "Thank you so much for staying and we will take our leave..."
+    hide news
 
+    scene black
     "THANK YOU SO MUCH FOR PLAYING!!!"
 
     return
@@ -621,8 +629,8 @@ label neutral_ending:
     "It was just neutral."
     "Like it was supposed to be something big, you both seem to just drop the ball right there."
     "Maybe you should've said something, break the ice."
-    "He could've done the same, but it just went nowhere"
+    "He could've done the same, but it just went nowhere."
 
-    centered "{i}ENDING 3: SANTA FAILED, BUT NOTHING HAPPENED{/i}"
+    centered "{i}ENDING 3: NOTHING HAPPENED{/i}"
 
     return
