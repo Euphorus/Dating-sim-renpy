@@ -72,6 +72,8 @@ label start:
     scene bg_lr with fade
     show fireplace
     show firelight at fire_flicker
+
+    #TODO maybe add some fire crackling sound and some jazz music going.
     "You were sitting near the fireplace, basking that warm fire."
     "As you were skimming through the book that you have been postponing for a while, you realize something"
     "You get sad from that realization."
@@ -81,6 +83,7 @@ label start:
     hide fireplace
     hide firelight
 
+    # TODO this would be funny if the music keeps going during this thing even if the fire crankling goes out.
     "As you were about to set off, a loud {b}THUD{/b} sound came above you."
 
     "It was coming from the fireplace..."
@@ -177,15 +180,16 @@ label day_25:
 
     call day_card("25th December\n{size=40}C̷h̷r̷i̷s̷t̷m̷a̷s̷  THE BIG DATE!!{/size}")
     #show open roads (image with motion blur probably)
-    scene black with fade
+    show snowroad with fade
     "You are on your way to the date."
     "You follow the GPS to the location Santa selected."
     "Even though the city roads were filled with thick snow, you try your best to arrive there on time."
     "You put on the best dress. You put on the best makeup. To elevate the beauty."
     "This is your chance. Maybe your last chance. It is either make it or break it."
     "{b}'I might on a good spot since I'm looking the part of being on a big date.'{/b} You thought."
-
+    hide snowroad with dissolve
     # TODO switch the scene to a random parking spot (image with motion blur probably)
+    scene ParkingLot with fade
     "As you reached to the parking spot, someone else swooshed beside you and took it."
     "Frustrated, you got out of car and darted your eyes on the person responsible for it."
     "It was a guy, tall, silver hair, pale white skin."
@@ -218,6 +222,9 @@ label day_25:
     "WHO WILL BE THIS GUY? HOW IS HE GONNA LOOK LIKE?"
     "It keeps troubling you, but you constantly assure yourself that it might be a good guy."
 
+
+    # TODO add the restaurant image with people chattering sound effect
+    # TODO make a manager silhouette image with a hint of red, white and green I believe
     "At the entrance, you tell the manager about the table number and leads you to your table..."
     "Much to your surprise, the guy you met earlier at the parking lot is sitting at your table."
     "Same guy, silver hair, white Bond tuxedo, distinguishly British."
@@ -232,6 +239,7 @@ label day_25:
 
     b "Yeah keep dreaming about it. No girl will pay attention to you."
 
+    #this is where the manager comes in, show the manager with fade
     "The manager of the restaurant rushes to check what the ruckus is all about. He looks through his registry and..."
     "apparently you both are each other's date."
 
@@ -264,6 +272,7 @@ label day_25:
     "He shrugs"
     h "I don't know if you live under a rock or dont' watch the news, I'm quite a big name in this world."
     h "People recognise me instantly wherever I go."
+    # TODO show Harry with a smug face
 
     b "Oh yeah. Wanna test this theory??"
     h "What?"
@@ -275,6 +284,7 @@ label day_25:
 
     h "So what do you think??"
     b "No actually, they don't know who you are."
+    #show harry with a frown look
 
 
     menu:
@@ -295,6 +305,7 @@ label day_25:
     b "We are researching on DNA cloning, genetic engineering and a top 5 leading females in STEM and Forbes 50 under 50 is sitting right in front of you."
     b "Let's just say, goverment is paying me for my job. I don't have to rely on ads or sponsors to fill the pocket."
 
+    #show harry with big eyes, like a shocked look
     h "Woah. Woah. Woah. This hurts, it is going in my latest entry of my journal before sleeping."
 
     menu:
@@ -405,7 +416,8 @@ label bad_ending:
 
     "You don't believe what he just said."
     "You hate to admit it, but it was actually the truth."
-    #the scene goes to black
+    scene black with fade
+    call day_card("{size=36}The plot thickens..{/size}")
     "5 years ago, after successful trial on cloning various species of animals even mythicals.."
     "You pulled some strings under the table to approve the test of cloning humans since none of the private investors were ready for it."
     "It was devastating to watch, even for you as well."
@@ -511,6 +523,7 @@ label good_ending:
     "You are starting to like him..."
 
     "He proceeds..."
+    #show harry but with sad face looking somewhere else 
     h "But then, something happened 5 years ago, I lost my mum and dad, and the pain was so devastating"
     h "I resort to alcohol and drugs to numb it, but it derailed by tennis career."
     h "Luckily my sister came in to pull me out of the dirt and get me back in shape."
@@ -534,6 +547,7 @@ label good_ending:
     "to apply in certain colleges cause it would guarantee her to become who she is now."
 
     "Harry was in shock.."
+    #yes show harry with a shocked face
     h "Wait I too remember the same thing happening to me when I was looking through the net,"
     h "watching them play tennis. There was this voice coming from a red and white silhouette"
     h "Telling me to go approach them, ask them about this sport and learn it."
@@ -556,6 +570,7 @@ label good_ending:
     h "What he came to your house?? Bro he just send me a text from an unknown number"
     h "Why didn't he come talk to me. I was missing him so bad"
 
+    #show harry laughing
     "You both laugh at your situation and reach the conclusion that Santa set you guys on a date."
     h "Man after all these years, now I knew where I went wrong and I will fix this."
     b "Same, all these years and we forget about ourselves when trying to achieve something."
@@ -621,11 +636,15 @@ label good_ending:
 
 label neutral_ending:
 
+    #just dim the audio of restaurant and just silence
     "You guys kept quiet for a very long time"
     "You wanted to say something more but afraid..."
     "He too, but couldn't"
     "After looking at each other's plates.."
     "you guys said your goodbyes, nothing happened."
+    #show harry standing and his right hand up
+    #show harry with his back turning towards the camera and 
+    #hide harry with fade
     "It was just neutral."
     "Like it was supposed to be something big, you both seem to just drop the ball right there."
     "Maybe you should've said something, break the ice."
