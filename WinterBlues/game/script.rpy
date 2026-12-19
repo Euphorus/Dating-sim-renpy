@@ -17,6 +17,8 @@ default dmg_effect = 0
 default persistent.good_ending = False
 default persistent.bad_ending = False
 
+default sshake = Shake((0, 0, 0, 0), 1.0, dist=15)
+
 ## adding images I will put list of images that must be in the game (I think I have to draw a lot)
 image fireplace:
     "fire1.png"
@@ -33,6 +35,15 @@ image news:
 
 image santa:
     "santa_1.png"
+
+image parkingLot:
+    "ParkingLot.png"
+
+image harry:
+    "harry.jpeg"
+
+image resto:
+    "restaurant.png"
 
 #this is the snow stuff
 image snow = Fixed(
@@ -84,7 +95,7 @@ label start:
     hide firelight
 
     # TODO this would be funny if the music keeps going during this thing even if the fire crankling goes out.
-    "As you were about to set off, a loud {b}THUD{/b} sound came above you."
+    "As you were about to set off, a loud {b}THUD{/b} sound came above you." with vpunch
 
     "It was coming from the fireplace..."
 
@@ -92,7 +103,7 @@ label start:
 
     "Suddenly a red and white figure falls and lands on top of the fireplace."
 
-    "YYYAAAAAAAA OUUUUUCCCCCHHHHHHH!!!!!!!!" # add a screen shake effect
+    "YYYAAAAAAAA OUUUUUCCCCCHHHHHHH!!!!!!!!" with hpunch # add a screen shake effect
 
     "The figure screamed and started dusting itself off."
 
@@ -189,11 +200,12 @@ label day_25:
     "{b}'I might on a good spot since I'm looking the part of being on a big date.'{/b} You thought."
     hide snowroad with dissolve
     # TODO switch the scene to a random parking spot (image with motion blur probably)
-    scene ParkingLot with fade
+    scene parkingLot with fade
     "As you reached to the parking spot, someone else swooshed beside you and took it."
     "Frustrated, you got out of car and darted your eyes on the person responsible for it."
     "It was a guy, tall, silver hair, pale white skin."
     b "Utterly British."
+    show harry with easeinbottom
     "You say it to yourself."
     "He is wearing a white tuxedo, almost mimicking the Bond's fashion."
     "He was a big tennis player. Rookie. Numerous Championship Titles in his name."
@@ -208,25 +220,31 @@ label day_25:
     "This threw him off"
     h "Now shoo away, look somewhere else. This spot is mine."
     #hide harry sprite
+    hide harry
 
     "You get even more frustrated with a unique mantle piece you just came across."
     "But you calm yourself, cause Big S set you up a date."
     "You reversed your car and start looking for parking spot."
+    show parkingLot with pixellate
     "You had to be quick cause it was getting late for your date."
     "'Shit it rhymes', you thought again."
     "Luckily you do find one, but is quite far from the front entrance of the restaurant."
 
     b "It is fine, I just have to walk from here to there, CAREFULLY. remind me not to skate on ice with heels."
+    hide parkingLot
+
 
     "As you approach the restaurant, the tension keeps rising."
     "WHO WILL BE THIS GUY? HOW IS HE GONNA LOOK LIKE?"
     "It keeps troubling you, but you constantly assure yourself that it might be a good guy."
 
-
+    scene resto with fade
     # TODO add the restaurant image with people chattering sound effect
     # TODO make a manager silhouette image with a hint of red, white and green I believe
     "At the entrance, you tell the manager about the table number and leads you to your table..."
     "Much to your surprise, the guy you met earlier at the parking lot is sitting at your table."
+
+    show harry at truecenter
     "Same guy, silver hair, white Bond tuxedo, distinguishly British."
     
     "He looked at you, with a shock in his eye like he just witness something horrifying."
