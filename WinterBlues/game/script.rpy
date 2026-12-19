@@ -14,31 +14,72 @@ define m = Character("Manager S", color="#6ae307")
 
 #declaring a variable
 default dmg_effect = 0
+default persistent.good_ending = False
+default persistent.bad_ending = False
 
 ## adding images I will put list of images that must be in the game (I think I have to draw a lot)
+image fireplace:
+    "fire1.png"
+    0.4
+    "fire2.png"
+    0.4
+    repeat 
+
+image bg_lr:
+    "bg_test_lr"
+
+image news:
+    "news.png"
+
+image santa:
+    "santa_1.png"
+
+#this is the snow stuff
+image snow = Fixed(
+    SnowBlossom("images/snow1.png", count=90, border=20, xspeed=(10,35), yspeed=(35, 70), fast=True),
+    SnowBlossom("images/snow2.png", count=30, border=20, xspeed=(25,70), yspeed=(110, 170), fast=True)
+)
+
+#this is for adding life to the living room place
+
+image firelight = Solid("#ff9a3c")
+
+transform fire_flicker:
+    blend "add"
+    alpha 0.0
+    block:
+        linear 0.4 alpha 0.18
+        linear 0.25 alpha 0.08
+        linear 0.5 alpha 0.12
+        linear 0.35 alpha 0.12
+        repeat
+
+label day_card(txt):
+    scene black with fade
+    centered "{size=70}[txt]{/size}"
+    return
 
 
 # The game starts here.
 
 label start:
 
+    call day_card("24th December\n{size=40}Christmas Eve{/size}")
     # Show a background. This uses a placeholder by default, but you can
     # add a file (named either "bg room.png" or "bg room.jpg") to the
     # images directory to show it.
 
-    scene bg_living_room with fade
-
+    scene bg_lr with fade
+    show fireplace
+    show firelight at fire_flicker
     "You were sitting near the fireplace, basking that warm fire."
-
     "As you were skimming through the book that you have been postponing for a while, you realize something"
-
     "You get sad from that realization."
-
     "YOU ARE ALONE!!! ALL YOUR FRIENDS ARE OUT THERE WITH THEIR PARTNERS."
-
     "LEAVING YOU ALONE!!"
-
     "And you don't know why. So you stood up, put the out the fire and start to make your way to your bed."
+    hide fireplace
+    hide firelight
 
     "As you were about to set off, a loud {b}THUD{/b} sound came above you."
 
@@ -67,6 +108,7 @@ label start_menu:
 
         "The Orange Guy":
             #show trump with pointing fingers at you
+            show theorangeguy with moveinbottom
             "Hello young lady, You know me very well."
             #make trump do the 6 7 meme gesture
             "I'm a 67th president of the United States of Maralago"
@@ -81,19 +123,23 @@ label start_menu:
             "I don't care, and I won't care. I will have it anyways."
             "Bye byee..."
             #hide trump
+            hide theorangeguy
             jump start_menu
 
         "Mickey Mouse apparently":
             #show Mickey Mouse
+            show mickey with moveinbottom
             "Ha Haaaa, fuck you... you really thought I would be that dumb to make a shitty entrance."
             "Yes, I am that dumb..."
             "Well it was nice meeting you again, ever since you brought back my species, thanks to your technology."
             "Anyways see yaaaa."
             "Gonna go back to Clubhouse, No diddy. ha haaaaaaaaa...."
             #hide mickey mouse
+            hide mickey
             jump start_menu
 
         "Santa...":
+            show santa with moveinbottom
             s "HO HO HO, MERRY CHRISTMAS KIDDO!! HOW HAVE YOU BEEN??"
             s "LAST TIME WE MET, YOU WERE BUSY APPLYING FOR COLLEGES, WALKING IN YOUR PARENT'S STEPS."
             s "NOW LOOK AT YOU, ALL GROWN UP."
@@ -118,6 +164,7 @@ label start_menu:
             s "Expect warm welcome from our dearest managers."
 
             #hide santa
+            hide santa
             jump day_25
 
     #hide every sprite or images to reset the screen for next day.
@@ -128,6 +175,7 @@ label start_menu:
 
 label day_25:
 
+    call day_card("25th December\n{size=40}C̷h̷r̷i̷s̷t̷m̷a̷s̷  THE BIG DATE!!{/size}")
     #show open roads (image with motion blur probably)
     scene black with fade
     "You are on your way to the date."
@@ -340,6 +388,7 @@ label day_25:
 
 label bad_ending:
 
+    
     b "What happened to your big egoistic attitude of being a major tennis player or is that all gone cause haven't achieved any title for the last 5 years."
     b "You fucking suck, dude..."
     "He gasped..."
