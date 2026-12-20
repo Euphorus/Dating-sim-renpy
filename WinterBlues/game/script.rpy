@@ -17,7 +17,7 @@ default dmg_effect = 0
 default persistent.good_ending = False
 default persistent.bad_ending = False
 
-default sshake = Shake((0, 0, 0, 0), 1.0, dist=15)
+#default sshake = Shake((0, 0, 0, 0), 1.0, dist=15)
 
 ## adding images I will put list of images that must be in the game (I think I have to draw a lot)
 image fireplace:
@@ -28,7 +28,7 @@ image fireplace:
     repeat 
 
 image bg_lr:
-    "bg_test_lr"
+    "bg_test_lr.png"
 
 image news:
     "news.png"
@@ -83,8 +83,10 @@ label start:
     scene bg_lr with fade
     show fireplace
     show firelight at fire_flicker
+    play music "livingroom.ogg"
 
     #TODO maybe add some fire crackling sound and some jazz music going.
+    play sound "fireplace.ogg" volume 0.7 loop
     "You were sitting near the fireplace, basking that warm fire."
     "As you were skimming through the book that you have been postponing for a while, you realize something"
     "You get sad from that realization."
@@ -93,6 +95,7 @@ label start:
     "And you don't know why. So you stood up, put the out the fire and start to make your way to your bed."
     hide fireplace
     hide firelight
+    stop sound
 
     # TODO this would be funny if the music keeps going during this thing even if the fire crankling goes out.
     "As you were about to set off, a loud {b}THUD{/b} sound came above you." with vpunch
@@ -231,15 +234,15 @@ label day_25:
     "Luckily you do find one, but is quite far from the front entrance of the restaurant."
 
     b "It is fine, I just have to walk from here to there, CAREFULLY. remind me not to skate on ice with heels."
-    hide parkingLot
+    hide parkingLot with dissolve
 
 
+    scene resto with fade
     "As you approach the restaurant, the tension keeps rising."
     "WHO WILL BE THIS GUY? HOW IS HE GONNA LOOK LIKE?"
     "It keeps troubling you, but you constantly assure yourself that it might be a good guy."
 
-    scene resto with fade
-    # TODO add the restaurant image with people chattering sound effect
+    # TODO add the restaurant image with people chattering sound effect = DONE
     # TODO make a manager silhouette image with a hint of red, white and green I believe
     "At the entrance, you tell the manager about the table number and leads you to your table..."
     "Much to your surprise, the guy you met earlier at the parking lot is sitting at your table."
@@ -311,7 +314,7 @@ label day_25:
         "No, the CEO herself":
             h "woah, woah, woah, CEO. Why?? What?? How??"
             $ dmg_effect += 1
-            h "I am talking to a CEO."
+            h "I am talking to a CEO." with hpunch
             "He starts getting restless."
 
         "Yeah, something like that":
@@ -330,14 +333,14 @@ label day_25:
         h "{b}Dear diary, a random lady claiming to be a CEO started acting hostile towards me on our date,s all I did was taking her parking spot."
 
         "Maybe add something additional as well":
-            b "Maybe an additional entry to your journal: Oh I couldn't stand this woman, she is way above my league. I can't try my luck."
+            b "Maybe an additional entry to your journal: Oh I couldn't stand this woman, she is way above my league. I can't try my luck." with vpunch
             #add like +2 dmg effect
-            $ dmg_effect += 2
+            $ dmg_effect += 2 
 
         "Yeah keep doing that...":
-            b "Yeah keep doing that and never focus on your tennis career."
+            b "Yeah keep doing that and never focus on your tennis career." with hpunch
             #add like +1 dmg effect
-            $ dmg_effect += 1
+            $ dmg_effect += 1 
 
 
     "He is speechless right now.."
@@ -354,9 +357,9 @@ label day_25:
         h "Do you mind if I get an apple cider?"
 
         "Yes I do..." if dmg_effect >= 3:
-            b "What kind of cheapskate are you??"
+            b "What kind of cheapskate are you??" with vpunch
             "He looks at you confused..."
-            b "You are in such a big restaurant and all you order is this apple cider."
+            b "You are in such a big restaurant and all you order is this apple cider." with vpunch
             jump bad_ending
 
         
@@ -424,6 +427,7 @@ label bad_ending:
     "He was getting furious."
     #"The manager too..."
 
+    # TODO stop all the chattering and all, just need the player to focus on what is happening between these two
     h "Oh yeah, since you wanna bring up what's happening with me for the past 5 years, why don't we fact check about you??"
     h "What about those illegal human trials you did where company killed almost 25 of the patients or your {b}GUINEA PIGS{/b} trying to clone a human. "
     h "Huh..."
@@ -443,6 +447,7 @@ label bad_ending:
 
     "That's reason you couldn't sleep last night..."
     #maybe cue some random screams in the background, but low volume, don't wanna send our players in heaven
+    play sound "badending_scream.ogg" volume 0.5
     "The bloodbath of those 25 patients, those screams, they still echo in your ears."
 
     # TODO shift the scene to the restaurant
@@ -454,6 +459,7 @@ label bad_ending:
     "This shocks you even more..."
     "You just couldn't bear this much anymore..."
     
+    # shift the scene to the parking lot
     "He cries and goes back to that parking spot."
     "That same parking spot where you just had a really funny banter, but now it turned into something you couldn't face it."
     "The manager observes the situation from a distance."
@@ -468,7 +474,7 @@ label bad_ending:
     "You tried to open your mouth, to say something."
     "But words just couldn't come out."
     "'I'm really sorry Santa' you said faintly."
-    #hide the restaurant scene
+    #hide the parking lot 
 
     "Few days later..."
 
@@ -489,6 +495,7 @@ label bad_ending:
     "You just stood there, again, frozen up. But this time instead of anger, it was shame and hatred to yourself."
     hide news
 
+    scene black with fade
     "You cleaned up, got ready, went straight to your office."
     "Your assistant brought some paperwork for you, but you ignored them."
     b "Julia, can you prepare a press meeting?"
@@ -511,7 +518,7 @@ label bad_ending:
 
 label good_ending:
 
-    b "Tell me more about thsi tennis journey of yours."
+    b "Tell me more about this tennis journey of yours."
     b "How did this happened? What urged you to get into tennis in the first place?"
 
     "He straighten himself, sitting straight. Its like he was preparing you for a journey."
@@ -565,7 +572,7 @@ label good_ending:
     "to apply in certain colleges cause it would guarantee her to become who she is now."
 
     "Harry was in shock.."
-    #yes show harry with a shocked face
+    #yes show harry with a shocked face with hpunch
     h "Wait I too remember the same thing happening to me when I was looking through the net,"
     h "watching them play tennis. There was this voice coming from a red and white silhouette"
     h "Telling me to go approach them, ask them about this sport and learn it."
@@ -582,10 +589,10 @@ label good_ending:
     "........."
 
     # TODO you both point at each other but this time in a happy way
-    b "WITH YOU??!!??!!??" 
-    h "WITH YOU??!!??!!??"
+    b "WITH YOU??!!??!!??" with hpunch
+    h "WITH YOU??!!??!!??" with hpunch
 
-    h "What he came to your house?? Bro he just send me a text from an unknown number"
+    h "What he came to your house?? Mayne he just send me a text from an unknown number"
     h "Why didn't he come talk to me. I was missing him so bad"
 
     #show harry laughing
