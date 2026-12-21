@@ -65,6 +65,11 @@ transform fire_flicker:
         linear 0.35 alpha 0.12
         repeat
 
+transform move_to_center:
+    yalign -1.0
+    linear 1.0 yalign 0.5
+    xalign 0.5
+
 label day_card(txt):
     scene black with fade
     centered "{size=70}[txt]{/size}"
@@ -145,7 +150,7 @@ label start_menu:
 
         "Mickey Mouse apparently":
             #show Mickey Mouse
-            show mickey with moveinbottom
+            show mickey at truecenter
             "Ha Haaaa, fuck you... you really thought I would be that dumb to make a shitty entrance."
             "Yes, I am that dumb..."
             "Well it was nice meeting you again, ever since you brought back my species, thanks to your technology."
@@ -208,7 +213,7 @@ label day_25:
     "Frustrated, you got out of car and darted your eyes on the person responsible for it."
     "It was a guy, tall, silver hair, pale white skin."
     b "Utterly British."
-    show harry with easeinbottom
+    show harry at truecenter
     "You say it to yourself."
     "He is wearing a white tuxedo, almost mimicking the Bond's fashion."
     "He was a big tennis player. Rookie. Numerous Championship Titles in his name."
