@@ -8,7 +8,7 @@
 # 3. Santa Claus - Making special appearances when necessary.
 
 define b = Character('Bethany', color='#e93b01')
-define h = Character('Harry', color='#46a3fb')
+define h = Character('Harry', color='#46a3fb', image="harry")
 define s = Character('Santa', color='#6ae307')
 define m = Character("Manager S", color="#6ae307")
 
@@ -41,11 +41,9 @@ image santa:
 image parkingLot:
     "ParkingLot.png"
 
-image harry:
-    "harry.jpeg"
-
 image resto:
     "restaurant.png"
+
 
 #this is the snow stuff
 image snow = Fixed(
@@ -82,7 +80,7 @@ label day_card(txt):
 
 label start:
 
-    call day_card("24th December\n{size=40}Christmas Eve{/size}")
+    call day_card("24th December\n{size=40}Christmas Eve{/size}") from _call_day_card
     # Show a background. This uses a placeholder by default, but you can
     # add a file (named either "bg room.png" or "bg room.jpg") to the
     # images directory to show it.
@@ -199,9 +197,10 @@ label start_menu:
 
 label day_25:
 
-    call day_card("25th December\n{size=40}C̷h̷r̷i̷s̷t̷m̷a̷s̷  THE BIG DATE!!{/size}")
+    call day_card("25th December\n{size=40}C̷h̷r̷i̷s̷t̷m̷a̷s̷  THE BIG DATE!!{/size}") from _call_day_card_1
     #show open roads (image with motion blur probably)
     show snowroad with fade
+    show snow
     "You are on your way to the date."
     "You follow the GPS to the location Santa selected."
     "Even though the city roads were filled with thick snow, you try your best to arrive there on time."
@@ -211,11 +210,13 @@ label day_25:
     hide snowroad with dissolve
     # TODO switch the scene to a random parking spot (image with motion blur probably)
     scene parkingLot with fade
+    stop music
     "As you reached to the parking spot, someone else swooshed beside you and took it."
     "Frustrated, you got out of car and darted your eyes on the person responsible for it."
     "It was a guy, tall, silver hair, pale white skin."
     b "Utterly British."
-    show harry at truecenter
+    #show harry at truecenter
+    show harry looking at truecenter
     "You say it to yourself."
     "He is wearing a white tuxedo, almost mimicking the Bond's fashion."
     "He was a big tennis player. Rookie. Numerous Championship Titles in his name."
@@ -223,12 +224,12 @@ label day_25:
     "You heard about it in the news."
 
     # TODO show harry sprite 
-    h "Hey it is your fault to be so slow."
+    h speaking "Hey it is your fault to be so slow."
     "He mocked."
-    h "The days of the turtle are gone, the rabbits are gonna rule the world."
+    h speaking "The days of the turtle are gone, the rabbits are gonna rule the world."
     b "You speaking like you're one of those Playboy bunnies.."
     "This threw him off"
-    h "Now shoo away, look somewhere else. This spot is mine."
+    h speaking "Now shoo away, look somewhere else. This spot is mine."
     #hide harry sprite
     hide harry
 
@@ -241,10 +242,11 @@ label day_25:
     "Luckily you do find one, but is quite far from the front entrance of the restaurant."
 
     b "It is fine, I just have to walk from here to there, CAREFULLY. remind me not to skate on ice with heels."
-    hide parkingLot with dissolve
+    #hide parkingLot with dissolve
 
 
     scene resto with fade
+    play sound "resto.ogg" volume 0.6 loop
     "As you approach the restaurant, the tension keeps rising."
     "WHO WILL BE THIS GUY? HOW IS HE GONNA LOOK LIKE?"
     "It keeps troubling you, but you constantly assure yourself that it might be a good guy."
@@ -254,16 +256,16 @@ label day_25:
     "At the entrance, you tell the manager about the table number and leads you to your table..."
     "Much to your surprise, the guy you met earlier at the parking lot is sitting at your table."
 
-    show harry at truecenter
+    #show harry at truecenter
     "Same guy, silver hair, white Bond tuxedo, distinguishly British."
-    
+    show harry looking 
     "He looked at you, with a shock in his eye like he just witness something horrifying."
     "You too do the same reaction as him. You both stood up staring at each other for a good minute."
     b "YOU!!!"
-    h "YOU!!!"
+    h shocked "YOU!!!"
 
     b "What are you doing here? Why are you sitting at my table? This is my table, I have date today."
-    h "I should be the one asking. I'm here too for my date with a beaut."
+    h speaking "I should be the one asking. I'm here too for my date with a beaut."
 
     b "Yeah keep dreaming about it. No girl will pay attention to you."
 
@@ -305,12 +307,13 @@ label day_25:
     b "Oh yeah. Wanna test this theory??"
     h "What?"
     b "Let's see..."
+    show harry looking
     "You go to a random couple's table and ask them, pointing at him, if they can recognise who he is."
     "Much to your suprise, they instantly recognised you and they started congratulating you for a milestone in science."
     "They tell you how much their daughters are inspired by you."
     "You thank them and go back to your table."
 
-    h "So what do you think??"
+    h speaking "So what do you think??"
     b "No actually, they don't know who you are."
     #show harry with a frown look
 
@@ -321,7 +324,7 @@ label day_25:
         "No, the CEO herself":
             h "woah, woah, woah, CEO. Why?? What?? How??"
             $ dmg_effect += 1
-            h "I am talking to a CEO." with hpunch
+            h "I am talking to a CEO." with vpunch
             "He starts getting restless."
 
         "Yeah, something like that":
@@ -334,10 +337,10 @@ label day_25:
     b "Let's just say, goverment is paying me for my job. I don't have to rely on ads or sponsors to fill the pocket."
 
     #show harry with big eyes, like a shocked look
-    h "Woah. Woah. Woah. This hurts, it is going in my latest entry of my journal before sleeping."
+    h shocked "Woah. Woah. Woah. This hurts, it is going in my latest entry of my journal before sleeping."
 
     menu:
-        h "{b}Dear diary, a random lady claiming to be a CEO started acting hostile towards me on our date,s all I did was taking her parking spot."
+        h "{b}Dear diary, a random lady claiming to be a CEO started acting hostile towards me on our date,s all I did was taking her parking spot.{/b}"
 
         "Maybe add something additional as well":
             b "Maybe an additional entry to your journal: Oh I couldn't stand this woman, she is way above my league. I can't try my luck." with vpunch
@@ -378,7 +381,8 @@ label day_25:
             h "I'm actually quitting it, cause it ruined my tennis career and my relationships and it threw me into rock bottom."
             h "Apple cider is something I really like. Its a sode and tastes like apple."
 
-        
+    
+    show harry smiling
     "Even thought you were digusted at first, you catch him smiling."
     "He shakes his head and goes back to his usual cold, nonchalant act."
 
@@ -404,13 +408,13 @@ label day_25:
         "You know, the usuals":
             b "You know the usuals. We find something, we research on it."
             b "The government fund us and we continue working on it despite we are tired."
-            h "Oh wow, didn't know this much goes into it. Do you guys have any lab tests going or anything like that?"
+            h shocked"Oh wow, didn't know this much goes into it. Do you guys have any lab tests going or anything like that?"
             b "No unfortunately, right now we are jobless, I mean not jobless jobless. More like we don't know what to research on right now."
             b "If something struck in someone's mind, then we proceed to do it."
 
         "Sorry...":
             b "Sorry it is a government secret, can't say much about it."
-            h "Yeah I understand, when you're working on something big, you have a lot on your shoulders.."
+            h speaking"Yeah I understand, when you're working on something big, you have a lot on your shoulders.."
             h "Almost more to give but less to show to the public. No worries about it."
 
 
@@ -435,18 +439,18 @@ label bad_ending:
     #"The manager too..."
 
     # TODO stop all the chattering and all, just need the player to focus on what is happening between these two
-    h "Oh yeah, since you wanna bring up what's happening with me for the past 5 years, why don't we fact check about you??"
+    h shocked "Oh yeah, since you wanna bring up what's happening with me for the past 5 years, why don't we fact check about you??"
     h "What about those illegal human trials you did where company killed almost 25 of the patients or your {b}GUINEA PIGS{/b} trying to clone a human. "
     h "Huh..."
     h "Do you have any drop of humanity left in you??"
     h "Or all you want is title, recognition and big name being this so called leading lady of STEM."
     h "Every kid going on saying, look I want to be just like her. Not looking at the reality that you are a bloody murderer."
-    h "HOW THE HELL DO YOU EVEN SLEEP AT NIGHT???"
+    h speaking "HOW THE HELL DO YOU EVEN SLEEP AT NIGHT???"
 
     "You don't believe what he just said."
     "You hate to admit it, but it was actually the truth."
     scene black with fade
-    call day_card("{size=36}The plot thickens..{/size}")
+    call day_card("{size=36}The plot thickens..{/size}") from _call_day_card_2
     "5 years ago, after successful trial on cloning various species of animals even mythicals.."
     "You pulled some strings under the table to approve the test of cloning humans since none of the private investors were ready for it."
     "It was devastating to watch, even for you as well."
@@ -458,6 +462,7 @@ label bad_ending:
     "The bloodbath of those 25 patients, those screams, they still echo in your ears."
 
     # TODO shift the scene to the restaurant
+    scene resto with fade
     "You both get off the table."
     "He just throws his chair aside and before leaving..."
     h "I hope you find peace with yourself and atone for your crimes."
@@ -468,6 +473,7 @@ label bad_ending:
     
     # shift the scene to the parking lot
     "He cries and goes back to that parking spot."
+    hide harry
     "That same parking spot where you just had a really funny banter, but now it turned into something you couldn't face it."
     "The manager observes the situation from a distance."
     "He couldn't believe what just happened..."
@@ -475,13 +481,14 @@ label bad_ending:
     m "You could've told me..."
     "You, still in shock, look at the manager and it is Santa in disguise."
     "He looks disappointed. On this situation, on you, on himself."
-    s "Maybe I should've have done this. Why kiddooo!!"
+    s "Maybe I should'nt have done this. Why kiddooo!!"
     s "25 of them died just so you could get recognition.."
     s "Why kiddo, just why..."
     "You tried to open your mouth, to say something."
     "But words just couldn't come out."
     "'I'm really sorry Santa' you said faintly."
     #hide the parking lot 
+
 
     "Few days later..."
 
@@ -528,8 +535,11 @@ label good_ending:
     b "Tell me more about this tennis journey of yours."
     b "How did this happened? What urged you to get into tennis in the first place?"
 
+    play sound "resto.ogg" volume 0.5 loop
+
     "He straighten himself, sitting straight. Its like he was preparing you for a journey."
 
+    show harry blushing
     h "So I wasn't keen on becoming a tennis player."
     h "I always wanted to be an astrophysicist, space, outer earth species and galactic stuff interests me a lot."
     h "But my parents didn't had enough money to fund my tuition and no one was ready to give me a scholarship since I come from a different background, you know immigrants and all that stuff."
@@ -580,7 +590,7 @@ label good_ending:
 
     "Harry was in shock.."
     #yes show harry with a shocked face with hpunch
-    h "Wait I too remember the same thing happening to me when I was looking through the net,"
+    h looking "Wait I too remember the same thing happening to me when I was looking through the net,"
     h "watching them play tennis. There was this voice coming from a red and white silhouette"
     h "Telling me to go approach them, ask them about this sport and learn it."
 
@@ -589,7 +599,7 @@ label good_ending:
     h "Wait so you're telling me Santa came to your house when you were applying for biotech-related colleges?"
     b "And you are telling me Santa came to you when you were observing how they play tennis?"
 
-    h "Wait, did you get any message or sign or did someone came into your house last night like around 11:55pm sharp?"
+    h shocked "Wait, did you get any message or sign or did someone came into your house last night like around 11:55pm sharp?"
     b "Yeah, something like that, I didn't look at the time, but yeah that same red and white silhouette telling me he set up a date for me..."
     "......."
     "........"
@@ -597,9 +607,9 @@ label good_ending:
 
     # TODO you both point at each other but this time in a happy way
     b "WITH YOU??!!??!!??" with hpunch
-    h "WITH YOU??!!??!!??" with hpunch
+    h shocked "WITH YOU??!!??!!??" with hpunch
 
-    h "What he came to your house?? Mayne he just send me a text from an unknown number"
+    h smiling"What he came to your house?? Mayne he just send me a text from an unknown number"
     h "Why didn't he come talk to me. I was missing him so bad"
 
     #show harry laughing
