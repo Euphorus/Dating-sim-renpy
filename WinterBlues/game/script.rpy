@@ -12,6 +12,8 @@ define h = Character('Harry', color='#46a3fb')
 define s = Character('Santa', color='#6ae307')
 define m = Character("Manager S", color="#6ae307")
 
+
+
 #declaring a variable
 default dmg_effect = 0
 default persistent.good_ending = False

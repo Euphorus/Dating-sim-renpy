@@ -4,6 +4,15 @@
 
 init offset = -1
 
+transform arrow_anim(travel_time=2.5, pause_time=2.0):
+    anchor (0.5, 0.5)
+    ypos 0.5
+    block:
+        xpos 1.15
+        easein travel_time / 2.0 xpos 0.5
+        pause pause_time
+        easeout travel_time / 2.0 xpos -0.15
+        repeat
 
 ################################################################################
 ## Styles
@@ -291,8 +300,12 @@ screen navigation():
     vbox:
         style_prefix "navigation"
 
-        xpos gui.navigation_xpos
-        yalign 0.5
+        if main_menu:
+            xalign 0.5
+            yalign 0.9
+        else:
+            xoffset 60   
+            yalign 0.5
 
         spacing gui.navigation_spacing
 
@@ -331,8 +344,7 @@ screen navigation():
             ## Web.
             textbutton _("Quit") action Quit(confirm=not main_menu)
 
-    add Snow("images/snow1.png")
-    add Snow("images/snow2.png")
+    
 
 style navigation_button is gui_button
 style navigation_button_text is gui_button_text
@@ -343,6 +355,9 @@ style navigation_button:
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
+    font "fonts/SaintNicholas.ttf"
+    outlines [(absolute(1.3), "#000000", absolute(0), absolute(0))]
+    xalign 0.5
 
 
 ## Main Menu screen ############################################################
@@ -357,6 +372,10 @@ screen main_menu():
     tag menu
 
     add gui.main_menu_background
+
+    add Snow("images/snow1.png")
+    add Snow("images/snow2.png")
+    add "images/arrow_heart.png" at arrow_anim
 
     ## This empty frame darkens the main menu.
     frame:
