@@ -673,6 +673,9 @@ label good_ending:
     scene black
     "THANK YOU SO MUCH FOR PLAYING!!!"
 
+    "Art, Producer, Director - Rainy"
+    "Writer, Programmer, Sound - Euphorus"
+
     return
 
 
